@@ -37,9 +37,7 @@
 	"categories": [
 		"Debuggers"
 	],
-	"extensionDependencies": [
-		"iarsystems.iar-login"
-	],
+	"extensionDependencies": [],
 	"private": true,
 	"dependencies": {
 		"@emotion/css": "^11.11.2",
@@ -91,6 +89,7 @@
 		"!(*d).ts": "eslint --max-warnings 0"
 	},
 	"scripts": {
+		"postinstall": "node scripts/patch-iar-vsc-common.js",
 		"lint": "eslint . --ext .ts && markdownlint **/*.md --ignore node_modules",
 		"vscode:prepublish": "npm run package",
 		"webpack": "webpack --mode development --config-name extension --config-name webviews",
